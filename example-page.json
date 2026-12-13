@@ -1,0 +1,20 @@
+{
+  "category": {
+    "type": "select",
+    "select": {
+      "name": "bug"
+    }
+  },
+  "status": {
+    "type": "status",
+    "status": {
+      "name": "Done"
+    }
+  },
+  "priority": {
+    "type": "select",
+    "select": {
+      "name": "High"
+    }
+  }
+}

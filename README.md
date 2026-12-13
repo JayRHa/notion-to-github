@@ -37,6 +37,12 @@ No pip packages. Just Python, `git` and the GitHub CLI.
 
 ## Quickstart
 
+Try `python -m unittest -v test_mapping` from the repository root. The [synthetic page properties](example-page.json) and [mapping](mapping.json) produce a bug with high priority and no assignee. The test only checks mapping and never creates an issue.
+
+### Automatic closure
+
+The sample maps Done to Completed, so that issue would be closed after creation. In progress stays open. Use Not planned to distinguish dropped work. A separate exact match via `--status-prop status --close-status Done` can also select issues for closing. To keep every issue open, omit both flags and remove closed states from the mapping. Check the dry run before importing.
+
 1. Clone the repository:
 
    ```bash
