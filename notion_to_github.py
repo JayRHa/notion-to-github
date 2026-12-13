@@ -401,8 +401,14 @@ def create_issue(repo, title, body_file, labels, assignees=None):
     for _ in range(6):
         r = gh(args, check=False)
         out = (r.stdout + r.stderr).strip()
-        if r.returncode == 0 and "github.com" in out:
-            return out.splitlines()[-1].strip()
+        if r.returncode == 0:
+            # A successful command has already written an issue. Never retry
+            # just because gh printed warnings or an unfamiliar response.
+            for line in r.stdout.splitlines():
+                url = line.strip()
+                if re.fullmatch(r"https://github\.com/" + re.escape(repo) + r"/issues/[1-9][0-9]*", url, re.I):
+                    return url
+            raise SystemExit("gh reported success without an issue URL for the target repository. Check the issue list before retrying.")
         if re.search(r"rate limit|secondary|abuse", out, re.I):
             time.sleep(backoff)
             backoff = min(backoff * 2, 120)
